@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pour toi ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fff0f5;
+            padding-top: 40px;
+        }
+
+        img {
+            width: 250px;
+        }
+
+        h1 {
+            margin: 30px 0;
+            color: #d63384;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GIF PRINCIPAL -->
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="gif mignon">
+
+    <h1>Veux-tu être la femme de ma vie ? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="goToYes()">Oui ❤️</button>
+        <button id="noBtn" onclick="clickNo()">Non</button>
+    </div>
+
+    <script>
+        let noTexts = [
+            "Non",
+            "Non t’es sûr ?",
+            "Non t’es vraiment sûr ?",
+            "Réfléchis encore 🥺",
+            "Allez dis oui 😭",
+            "Dernière chance 💔"
+        ];
+
+        let noClickCount = 0;
+        let yesSize = 18;
+        let noSize = 18;
+
+        function clickNo() {
+            const noBtn = document.getElementById("noBtn");
+            const yesBtn = document.getElementById("yesBtn");
+
+            if (noClickCount < noTexts.length) {
+                noBtn.innerText = noTexts[noClickCount];
+            }
+
+            noSize -= 2;
+            yesSize += 4;
+
+            noBtn.style.fontSize = noSize + "px";
+            yesBtn.style.fontSize = yesSize + "px";
+
+            noClickCount++;
+        }
+
+        function goToYes() {
+            window.location.href = "yes.html";
+        }
+    </script>
+
+</body>
+
+</html>
